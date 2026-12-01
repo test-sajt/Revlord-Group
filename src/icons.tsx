@@ -1,5 +1,6 @@
 import React from "react";
 const shapes: Record<string, React.ReactNode> = {
+  pin: <><path d="m16 3 5 5-3 1-3 5v3l-8-8h3l5-3z"/><path d="m11 13-7 7"/></>,
   chat: <><path d="M20 11.5a8 8 0 0 1-8 8 10 10 0 0 1-3-.45L4 21l1.4-4.3A8 8 0 1 1 20 11.5Z"/></>,
   send: <><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></>,
   bell: <><path d="M18 8a6 6 0 0 0-12 0c0 8-3 9-3 10h18c0-1-3-2-3-10M10 21h4"/></>,

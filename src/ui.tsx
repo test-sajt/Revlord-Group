@@ -42,6 +42,7 @@ export function Link({
 }
 export function explain(e: unknown, t: T) {
   const raw = e instanceof Error ? e.message : String(e);
+  if (/PIN_NOT_PUBLISHED/.test(raw)) return t('Možeš zakačiti samo objavljen oglas.','Only published listings can be pinned.');
   if (/OWN_REVIEW_FORBIDDEN/.test(raw)) return t('Ne možeš oceniti svoj profil ili oglas.','You cannot rate your own profile or listing.');
   if (/REVIEW_SLOW_DOWN/.test(raw)) return t('Sačekaj 15 sekundi pre ponovnog uređivanja ocene.','Please wait 15 seconds before editing again.');
   if (/INVALID_REVIEW/.test(raw)) return t('Izaberi 1–5 zvezdica i napiši komentar od najmanje 5 karaktera.','Choose 1–5 stars and write at least 5 characters.');

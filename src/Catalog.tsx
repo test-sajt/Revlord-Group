@@ -4,6 +4,7 @@ import { categories, normalize, safeLink, videoEmbed } from './data';
 import type { CategoryNode, Listing, ListingImage, Profile, ReviewStat, Work } from './types';
 import { RatingSummary, Reviews } from './Reviews';
 import { Icon } from './icons';
+import { Partners, PinControl, useHomePin } from './HomePin';
 import { Avatar, catName, categoryParents, categoryTitle, ChatButton, cost, field, Field, Form, Link, needLogin, ReportForm, SignedImage, Task, useCategories, useData, useSite, Wait, when } from './ui';
 export const pathOf = (l: Listing) => (l.kind === 'project' ? '/projects/' : '/services/') + l.id;
 // Naslovna, pretraga i portfolio čitaju zapise koje je baza dozvolila trenutnom posetiocu.
@@ -91,6 +92,15 @@ export function Home() {
   const { t, go } = useSite();
   const hierarchy = useCategories();
   const p = useData(() => catalog('project'), 'home-project');
+  const pin = useHomePin();
+  const pinnedId = pin.data?.listing_id;
+  const featured = useData(async () => {
+    if (!pinnedId) return null;
+    const l = (await db.rows('listings', {id:pinnedId,status:'published'}))[0];
+    if (!l) return null;
+    const [people,stats] = await Promise.all([db.rows('profiles',{id:l.owner_id}),db.rows('listing_review_stats',{listing_id:l.id},'*','listing_id').catch(()=>[] as ReviewStat[])]);
+    return {l,p:people[0],stat:stats[0]};
+  }, 'home-featured-' + (pinnedId || 'none'));
   const rootCount = (hierarchy.data || []).filter(c => !c.parent_id && c.active).length;
   const specializations = (hierarchy.data || []).filter(c => !!c.parent_id && c.active).length;
   return <div className="rg-home">
@@ -119,6 +129,10 @@ export function Home() {
       <div className="wrap rg-hero-underbar"><span><Icon name="check" size={16}/>{t('Direktna komunikacija','Direct messaging')}</span><span><Icon name="check" size={16}/>{t('Portfolio i specijalizacije','Portfolios & specialties')}</span><span><Icon name="check" size={16}/>{t('Oglasi za poslove i usluge','Jobs & services in one place')}</span></div>
     </section>
 
+    {featured.data && <section className="wrap rg-featured" aria-labelledby="rg-featured-title"><div className="rg-featured-panel">
+      <div className="rg-featured-copy"><span className="rg-featured-tag"><Icon name="pin" size={15}/>{t('ZAKAČEN OGLAS','PINNED LISTING')}</span><h2 id="rg-featured-title">{t('Izdvajamo za vas','Featured for you')}</h2><p>{t('Oglas izdvojen od strane Revlord Group.','A listing highlighted by Revlord Group.')}</p>{pin.data&&<PinControl id={featured.data.l.id} state={pin.data}/>}</div>
+      <Card l={featured.data.l} p={featured.data.p} stat={featured.data.stat}/>
+    </div></section>}
     <section className="wrap rg-discover rgv-home-discover" id="disciplines">
       <div className="rgv-home-discover-copy"><p className="rg-section-eyebrow">01 / {t('ISTRAŽI OBLASTI','EXPLORE DISCIPLINES')}</p>
         <h2>{t('Istraži veštine.','Explore skills.')}<br/><span>{t('Pronađi pravi oglas.','Find the right listing.')}</span></h2>
@@ -141,8 +155,9 @@ export function Home() {
 
     <div className="wrap rg-home-listings"><section className="rg-listings-band">
       <div className="rg-section-heading"><div><p className="rg-section-eyebrow">03 / {t('PRILIKE ZA RAD','OPEN OPPORTUNITIES')}</p><h2>{t('Otvoreni poslovi','Jobs to explore')}</h2></div><Link className="rg-section-all" to="/projects">{t('Pogledaj sve','View all')} <Icon name="arrow-up-right" size={18}/></Link></div>
-      {!p.data?<Wait error={p.error}/>:p.data.list.length?<Cards data={p.data} items={rankedListings(p.data.list,p.data.stats).slice(0,3)}/>:<Empty project/>}
+      {!p.data?<Wait error={p.error}/>:p.data.list.filter(l=>l.id!==featured.data?.l.id).length?<Cards data={p.data} items={rankedListings(p.data.list.filter(l=>l.id!==featured.data?.l.id),p.data.stats).slice(0,3)}/>:featured.data?.l.kind==='project'?<p className="empty">{t('Nema drugih otvorenih poslova.','No other open jobs.')}</p>:<Empty project/>}
     </section></div>
+    <Partners/>
     <section className="wrap rg-final-cta"><div className="rg-final-orb" aria-hidden="true"/><p className="rg-section-eyebrow">REVLORD GROUP / {t('ZAPOČNI DANAS','GET STARTED')}</p><h2>{t('Sledeći veliki projekat','Your next big project')}<br/><span>{t('počinje ovde.','starts right here.')}</span></h2><p>{t('Postavi oglas za saradnju ili predstavi svoje veštine i portfolio.','Post a job or showcase your skills and portfolio.')}</p><div className="rg-final-actions"><Link className="primary" to="/new/project">{t('Napravi oglas za posao','Post a job')} <Icon name="arrow-up-right" size={17}/></Link><Link className="rg-outline-cta" to="/new/service">{t('Ponudi svoje veštine','Offer your skills')}</Link></div></section>
   </div>;
 }
@@ -484,6 +499,7 @@ export function Detail({
     t,
     user
   } = useSite();
+  const pin = useHomePin();
   const q = useData(async () => {
     const l = (await db.rows('listings', {
       id,
@@ -512,6 +528,7 @@ export function Detail({
     <Link className="crumb" to={kind === 'project' ? '/projects' : '/services'}>{kind === 'project' ? t('Otvoreni projekti', 'Open projects') : t('Sve usluge', 'All services')}</Link>
     <p className="eyebrow">{catName(l.category, t)} / {l.specialty}</p>
     <h1>{l.title}</h1>
+    {l.status==='published' && pin.data && <PinControl id={l.id} state={pin.data}/>}
     <div className="detail-grid">
       <div>
         {imgs.length > 0 && <ListingGallery images={imgs} title={l.title} />}

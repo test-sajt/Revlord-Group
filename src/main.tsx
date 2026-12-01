@@ -169,3 +169,5 @@ import './revamp.css';
 import './revlord-20261120.css';
 
 import './live-chat.css';
+
+import './home-pin.css';

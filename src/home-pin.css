@@ -1,0 +1,17 @@
+/* Homepage features — match the existing Revlord dark emerald palette. */
+.rg-featured,.rg-partners{margin-top:clamp(24px,4vw,54px);margin-bottom:clamp(24px,4vw,54px)}
+.rg-featured-panel,.rg-partner-panel{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(20px,4vw,52px);padding:clamp(20px,4vw,44px);border:1px solid #2c5945;border-radius:24px;background:radial-gradient(ellipse at 0 0,#153b2a 0,transparent 70%),#0d1914;box-shadow:0 18px 56px #0003}
+.rg-featured-copy h2,.rg-partner-copy h2{font-size:clamp(27px,3vw,42px);line-height:1.12;margin:14px 0 10px;color:#effcf5;letter-spacing:-.035em}
+.rg-featured-copy p,.rg-partner-copy>p:not(.rg-section-eyebrow){color:#a8c2b5;line-height:1.65;margin:0 0 12px;max-width:43ch}
+.rg-featured-tag,.rg-partner-label{color:#72f5bc;font-size:11px;font-weight:750;letter-spacing:.12em;display:inline-flex;align-items:center;gap:7px}
+.rg-featured-tag{border:1px solid #397759;background:#123c2b;padding:7px 11px;border-radius:999px}
+.rg-featured-panel>.rgv-listing-card{min-width:0;margin:0;width:100%;border-color:#38785a}
+.rg-pin-control{margin:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.rg-pin-control p{margin:0;color:#f5ac9b;font-size:13px}
+.rg-pin-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border-radius:10px;background:#153d2c;color:#90ffd0;border:1px solid #37785c;font-weight:700;cursor:pointer;white-space:normal}
+.rg-pin-button:hover:not(:disabled){background:#23523b;color:#fff}.rg-pin-button:disabled{opacity:.6;cursor:wait}
+.rg-pin-button:focus-visible{outline:2px solid #7affc3;outline-offset:3px}
+.rg-partner-card{display:flex;align-items:center;gap:clamp(12px,2vw,22px);min-width:0;padding:clamp(16px,3vw,28px);border:1px solid #356449;border-radius:18px;background:linear-gradient(130deg,#19392a,#111e17 76%)}
+.rg-partner-mark{flex:0 0 auto;width:clamp(62px,7vw,88px);aspect-ratio:1;display:grid;place-content:center;grid-auto-flow:column;align-items:center;border:1px solid #498866;border-radius:18px;background:linear-gradient(145deg,#20573d,#0d2318);color:#d0ffe6;font-size:clamp(22px,3vw,33px);font-weight:850;letter-spacing:-.07em;box-shadow:0 0 26px #36ed9a13}
+.rg-partner-mark span{color:#6cf4b3}.rg-partner-info{flex:1;min-width:0}.rg-partner-info h3{font-size:clamp(20px,2.5vw,28px);margin:5px 0;color:#f2fff6;overflow-wrap:anywhere;line-height:1.15}.rg-partner-info p{color:#abc5b7;font-size:13px;margin:0}.rg-partner-symbol{color:#73dca7;flex-shrink:0;opacity:.75}
+@media(max-width:760px){.rg-featured-panel,.rg-partner-panel{grid-template-columns:minmax(0,1fr);border-radius:18px}.rg-featured,.rg-partners{margin-top:26px;margin-bottom:26px}.rg-partner-symbol{display:none}}
