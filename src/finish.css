@@ -410,3 +410,32 @@ footer.rg-footer { background: linear-gradient(180deg, #07110c, #050b08) !import
 .ed-feature-grid > div > .rgv-listing-card { flex: 1; }
 .ed-compact .rgv-card-description { display: block; }
 .ed-compact .rgv-card-tags { display: flex; }
+
+/* Desktop: istaknuti oglas zadržava širinu standardne kartice i kada je jedini. */
+@media (min-width: 761px) {
+  .rg-home > section.wrap.ed-featured {
+    margin-block: 40px;
+    padding-block: 8px;
+  }
+  .rg-home .ed-featured > h2 { margin-bottom: 16px; }
+  .rg-home .ed-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 440px));
+    justify-content: start;
+    gap: 18px;
+  }
+  .rg-home .ed-feature-grid > div > .ed-tag {
+    align-self: flex-start;
+    margin-bottom: 8px;
+  }
+  .rg-home .ed-feature-grid > div > .rgv-listing-card { padding: 18px; }
+  .rg-home .ed-feature-grid .rgv-listing-card h3 { font-size: 1.22rem; margin-bottom: 10px; line-height: 1.25; }
+  .rg-home .ed-feature-grid .rgv-card-top { margin-bottom: 12px; }
+  .rg-home .ed-feature-grid .rgv-card-author { margin-bottom: 12px; }
+  .rg-home .ed-feature-grid .rgv-card-description { margin-bottom: 12px; }
+  .rg-home .ed-feature-grid .rgv-card-tags { margin-bottom: 12px; }
+  .rg-home .ed-feature-grid .rgv-card-meta { padding-top: 12px; }
+  .rg-home .ed-feature-grid .rgv-card-actions { margin-top: 12px; }
+}
+@media (min-width: 1150px) {
+  .rg-home .ed-feature-grid { grid-template-columns: repeat(3, minmax(0, 440px)); }
+}
