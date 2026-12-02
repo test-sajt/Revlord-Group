@@ -16,8 +16,8 @@ export function Login() {
     <h1>{t('Moj nalog', 'My account')}</h1>
     <Link to="/panel" className="primary">{t('Otvori panel', 'Open dashboard')}</Link>
   </section>;
-  return <section className="wrap page narrow">
-    <p className="eyebrow">REVLORD GROUP</p>
+  return <section className="wrap page narrow market-login">
+    <img className="login-art" src="/art/revlord-group-banner.jpg" alt="" />
     <h1>{reset ? t('Nova lozinka', 'New password') : t('Dobro došli.', 'Welcome.')}</h1>
     {!reset && <Task run={db.google}>{t('Nastavi sa Google nalogom', 'Continue with Google')}</Task>}
     {(db.emailEnabled || reset) && <>
@@ -204,3 +204,4 @@ function PortfolioPending({file,onRemove}:{file:File;onRemove:()=>void}){
   useEffect(()=>{const src=URL.createObjectURL(file);setPreview(src);return()=>URL.revokeObjectURL(src);},[file]);
   return <div className="image-tile">{preview && <img src={preview} alt={file.name}/>}<small>{file.name}</small><button type="button" aria-label="Remove image" onClick={onRemove}>×</button></div>;
 }
+

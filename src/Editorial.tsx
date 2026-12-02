@@ -10,7 +10,7 @@ export function useHomePin() {
   const {user} = useSite();
   return useData(() => db.rpc<Featured[]>('featured_cards',{}),'featured-'+(user?.id || 'guest'));
 }
-export function PinControl({id,state}:{id:string;state:Featured[]}) {
+export function PinControl({id,state,onSaved}:{id:string;state:Featured[];onSaved?:(pinned:boolean)=>void}) {
   const {rights,t,refresh}=useSite();
   const [choosing,choose]=useState(false);
   if (!rights.pins) return null;
@@ -18,7 +18,7 @@ export function PinControl({id,state}:{id:string;state:Featured[]}) {
   const present=ids.includes(id);
   async function save(next:string[]) {
     await db.rpc('save_featured',{previous_ids:ids,next_ids:next});
-    choose(false);refresh();
+    choose(false);onSaved?.(next.includes(id));refresh();
   }
   return <div className="ed-controls"><Task run={async()=>{
     if (!present && ids.length===3) {choose(true);return;}
@@ -38,6 +38,7 @@ type Candidate=Pick<Listing,'id'|'title'|'kind'|'category'>&{author:string};
 function Pins() {
   const {t,refresh}=useSite();
   const pins=useHomePin();
+  const [notice,setNotice]=useState('');
   const [text,setText]=useState(''), [kind,setKind]=useState('');
   const term=useDelayed(text);
   const found=useData(()=>db.rpc<Candidate[]>('find_pin_candidates',{term,kind_filter:kind}),'pin-search-'+kind+term);
@@ -49,14 +50,15 @@ function Pins() {
     await db.rpc('save_featured',{previous_ids:ids,next_ids:next});refresh();
   }
   return <section><h2>{t('Istaknuti oglasi','Featured listings')} · {items.length}/3</h2>
+    {notice && <p className="pin-receipt" role="status">{notice} · <Link to="/">{t('Pogledaj početnu','View home')}</Link></p>}
     {items.map((row,i)=><article className="ed-row" key={row.l.id}><strong>{i+1}. {row.l.title}</strong><div className="ed-controls">
     <Task disabled={!i} run={()=>move(i,-1)}>{t('Gore','Up')}</Task>
     <Task disabled={i===items.length-1} run={()=>move(i,1)}>{t('Dole','Down')}</Task>
-    <PinControl id={row.l.id} state={items}/></div></article>)}
+    <PinControl id={row.l.id} state={items} onSaved={()=>setNotice(t('Otkačen oglas: ','Unpinned: ')+row.l.title)}/></div></article>)}
     <label>{t('Pronađi oglas po naslovu ili autoru','Find by title or author')}<input type="search" value={text} onChange={e=>setText(e.target.value)}/></label>
     <select aria-label={t('Vrsta oglasa','Listing type')} value={kind} onChange={e=>setKind(e.target.value)}>
     <option value="">{t('Sve vrste','All types')}</option><option value="project">{t('Poslovi','Jobs')}</option><option value="service">{t('Usluge','Services')}</option></select>
-    {!found.data?<Wait error={found.error}/>:found.data.filter(x=>!items.some(y=>y.l.id===x.id)).map(x=><article className="ed-row" key={x.id}><div><Link to={'/listing/'+x.id}>{x.title}</Link><small>{x.author} · {x.category}</small></div><PinControl id={x.id} state={items}/></article>)}
+    {!found.data?<Wait error={found.error}/>:found.data.filter(x=>!items.some(y=>y.l.id===x.id)).map(x=><article className="ed-row" key={x.id}><div><Link to={'/listing/'+x.id}>{x.title}</Link><small>{x.author} · {x.category}</small></div><PinControl id={x.id} state={items} onSaved={()=>setNotice(t('Na početnoj: ','Featured on home: ')+x.title)}/></article>)}
     {found.data && !found.data.some(x=>!items.some(y=>y.l.id===x.id)) && <p>{t('Nema drugih oglasa za ovaj izbor.','No other matching listings.')}</p>}
   </section>;
 }
@@ -130,6 +132,7 @@ export function EditorialPanel() {
   ];
   const [tab,set]=useState('');
   const active=tabs.some(x=>x.key===tab)?tab:tabs[0]?.key;
-  return <section className="wrap page ed-panel"><h1>Admin panel</h1><div className="ed-tabs">{tabs.map(x=><button key={x.key} aria-pressed={active===x.key} onClick={()=>set(x.key)}>{x.label}</button>)}</div>
-  {active==='pins'&&<Pins/>}{active==='partners'&&<Partners/>}{active==='moderation'&&<Admin/>}{active==='members'&&<Members/>}</section>;
+  return <section className="wrap page ed-panel"><h1>Admin panel</h1><div className="panel-layout"><div className="ed-tabs panel-menu">{tabs.map(x=><button key={x.key} aria-pressed={active===x.key} onClick={()=>set(x.key)}>{x.label}</button>)}</div>
+  <div className="panel-page">{active==='pins'&&<Pins/>}{active==='partners'&&<Partners/>}{active==='moderation'&&<Admin/>}{active==='members'&&<Members/>}</div></div></section>;
 }
+

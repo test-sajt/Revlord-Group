@@ -1,4 +1,4 @@
-# Revlord Group 2.0 · nadogradnja postojećeg sajta
+# Revlord Group 2.2 · nadogradnja postojećeg sajta
 
 ## 1. Ažuriraj bazu pre objave
 

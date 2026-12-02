@@ -66,10 +66,8 @@ export function LogoHeader() {
       <nav id="rg-mobile-menu" className="rg-mobile-panel" aria-label={t('Mobilna navigacija','Mobile navigation')}>
         <div className="rg-lava" aria-hidden="true"><i/><i/><i/></div>
         <div className="rg-menu-content">
-          <p className="rg-menu-overline">REVLORD <span> / </span> MENU</p>
-          <div className="rg-menu-heading"><span>{t('Tvoj prostor za sledeću ideju','Your next big idea starts here')}</span><Icon name="sparkles" size={20}/></div>
-          <div className="rg-menu-links">
-            {nav.map((item, i) => <Link key={item.to} to={item.to} className={'rg-mobile-link' + (item.featured?' mobile-featured':'') + (active(item.to) ? ' is-current':'')}>
+          <div className="market-menu-title"><strong>{t('Meni','Menu')}</strong><button onClick={()=>showMenu(false)} aria-label={t('Zatvori meni','Close menu')}><Icon name="close" size={20}/></button></div>          <div className="rg-menu-links">
+            {[...nav.filter(item=>item.to==='/admin'),...nav.filter(item=>item.to!=='/admin')].map((item, i) => <Link key={item.to} to={item.to} className={'rg-mobile-link' + (item.featured?' mobile-featured':'') + (active(item.to) ? ' is-current':'')}>
               <span className="rg-mobile-link-icon"><Icon name={item.icon} size={20}/></span>
               <span>{item.label}</span><Icon name="arrow-up-right" size={18}/>
             </Link>)}
@@ -98,3 +96,4 @@ export function Footer() {
     <small>© {new Date().getFullYear()} RevLord Group</small>
   </div></footer>;
 }
+

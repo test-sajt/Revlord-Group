@@ -61,7 +61,7 @@ function Page() {
   if (p === '/account/edit') return <Private><ProfileEdit /></Private>;
   if (p === '/account/portfolio') return <Private><PortfolioEditor /></Private>;
   if (p === '/partners') return <Partners/>;
-  if (p === '/admin') return <Private>{(ctx.admin || ctx.rights.pins || ctx.rights.partners || ctx.rights.owner) ? <EditorialPanel /> : <Missing />}</Private>;
+  if (p === '/admin') return <Private>{(ctx.admin || ctx.rights.pins || ctx.rights.partners || ctx.rights.owner) ? <EditorialPanel /> : <section className="wrap page narrow"><h1>Admin panel</h1><p>{ctx.t('Pristup ovom nalogu odobrava vlasnik platforme.','The platform owner grants access to this account.')}</p><label>{ctx.t('ID prijavljenog naloga','Signed-in account ID')}<input readOnly value={ctx.user?.id || ''} onFocus={e=>e.target.select()}/></label><Link to="/">{ctx.t('Početna','Home')}</Link></section>}</Private>;
   return <Missing />;
 }
 export function App({
@@ -191,3 +191,4 @@ import './live-chat.css';
 import './home-pin.css';
 
 import './editorial.css';
+
