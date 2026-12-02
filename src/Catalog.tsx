@@ -129,10 +129,6 @@ export function Home() {
     </section>
 
     {!!pin.data?.length && <section className="wrap ed-featured"><h2>{t('Istaknuti oglasi','Featured listings')}</h2><div className="ed-feature-grid">{pin.data.map(({l,p,stat},i)=><div key={l.id} className={i?'ed-compact':''}><small className="ed-tag">{t('Istaknuto','Featured')}</small><Card l={l} p={p} stat={stat}/></div>)}</div></section>}
-    <div className="wrap rg-home-listings"><section className="rg-listings-band">
-      <div className="rg-section-heading"><div><p className="rg-section-eyebrow">03 / {t('PRILIKE ZA RAD','OPEN OPPORTUNITIES')}</p><h2>{t('Otvoreni poslovi','Jobs to explore')}</h2></div><Link className="rg-section-all" to="/projects">{t('Pogledaj sve','View all')} <Icon name="arrow-up-right" size={18}/></Link></div>
-      {!p.data?<Wait error={p.error}/>:p.data.list.filter(l=>!featuredIds.has(l.id)).length?<Cards data={p.data} items={rankedListings(p.data.list.filter(l=>!featuredIds.has(l.id)),p.data.stats).slice(0,3)}/>:pin.data?.some(x=>x.l.kind==='project')?<p className="empty">{t('Nema drugih otvorenih poslova.','No other open jobs.')}</p>:<Empty project/>}
-    </section></div>
     <section className="wrap rg-discover rgv-home-discover" id="disciplines">
       <div className="rgv-home-discover-copy"><p className="rg-section-eyebrow">01 / {t('ISTRAŽI OBLASTI','EXPLORE DISCIPLINES')}</p>
         <h2>{t('Istraži veštine.','Explore skills.')}<br/><span>{t('Pronađi pravi oglas.','Find the right listing.')}</span></h2>
@@ -144,9 +140,36 @@ export function Home() {
       <div className="rgv-home-discover-divider"/><strong>{specializations || '—'}</strong><span>{t('specijalizacija','specialties')}</span></div>
     </section>
 
+
+    <div className="wrap rg-home-listings"><section className="rg-listings-band">
+      <div className="rg-section-heading"><div><p className="rg-section-eyebrow">02 / {t('PRILIKE ZA RAD','OPEN OPPORTUNITIES')}</p><h2>{t('Otvoreni poslovi','Jobs to explore')}</h2></div><Link className="rg-section-all" to="/projects">{t('Pogledaj sve','View all')} <Icon name="arrow-up-right" size={18}/></Link></div>
+      {!p.data?<Wait error={p.error}/>:p.data.list.filter(l=>!featuredIds.has(l.id)).length?<Cards data={p.data} items={rankedListings(p.data.list.filter(l=>!featuredIds.has(l.id)),p.data.stats).slice(0,3)}/>:pin.data?.some(x=>x.l.kind==='project')?<p className="empty">{t('Nema drugih otvorenih poslova.','No other open jobs.')}</p>:<Empty project/>}
+    </section></div>
     <Partners preview/>
+    <section className="wrap rg-audience" aria-label={t('Za klijente i stručnjake','For clients and specialists')}>
+      <article className="rg-aud-card rg-aud-client">
+        <span className="rg-aud-badge"><Icon name="search" size={16}/>{t('ZA KLIJENTE','FOR CLIENTS')}</span>
+        <h3>{t('Tražiš pravog stručnjaka?','Looking for the right specialist?')}</h3>
+        <ul>
+          <li><Icon name="check" size={18}/>{t('Pregledaj portfolio, ocene i specijalizacije na jednom mestu.','Browse portfolios, ratings and specialties in one place.')}</li>
+          <li><Icon name="check" size={18}/>{t('Piši direktno u porukama i dogovori obim, rok i cenu.','Message directly and agree on scope, deadline and price.')}</li>
+          <li><Icon name="check" size={18}/>{t('Objavi posao i primi prijave stručnjaka.','Post a job and receive applications from specialists.')}</li>
+        </ul>
+        <div className="rg-aud-actions"><Link to="/services" className="primary">{t('Pronađi stručnjaka','Find a specialist')} <Icon name="arrow-up-right" size={17}/></Link><Link to="/new/project" className="rg-outline-cta">{t('Objavi posao','Post a job')}</Link></div>
+      </article>
+      <article className="rg-aud-card rg-aud-talent">
+        <span className="rg-aud-badge"><Icon name="sparkles" size={16}/>{t('ZA STRUČNJAKE','FOR SPECIALISTS')}</span>
+        <h3>{t('Nudiš svoje veštine?','Offering your skills?')}</h3>
+        <ul>
+          <li><Icon name="check" size={18}/>{t('Napravi profil sa portfolijom i pokaži šta znaš.','Build a profile with a portfolio and show what you can do.')}</li>
+          <li><Icon name="check" size={18}/>{t('Objavi uslugu i budi vidljiv klijentima.','Publish a service and become visible to clients.')}</li>
+          <li><Icon name="check" size={18}/>{t('Prijavi se na otvorene poslove i skupljaj ocene.','Apply to open jobs and collect ratings.')}</li>
+        </ul>
+        <div className="rg-aud-actions"><Link to="/new/service" className="primary">{t('Ponudi svoje veštine','Offer your skills')} <Icon name="arrow-up-right" size={17}/></Link><Link to="/projects" className="rg-outline-cta">{t('Pronađi posao','Find jobs')}</Link></div>
+      </article>
+    </section>
     <section className="rg-how-band" id="about"><div className="wrap">
-      <div className="rg-section-heading"><div><p className="rg-section-eyebrow">02 / {t('KAKO FUNKCIONIŠE','HOW IT WORKS')}</p><h2>{t('Jednostavno od početka','Simple from the start')}<br/><span>{t('do dogovora.','to the final agreement.')}</span></h2></div><p className="rg-section-description">{t('Bilo da tražiš nekoga za projekat ili želiš nove klijente, ovde počinje saradnja.','Whether you need someone for a project or want to find new clients, collaboration starts here.')}</p></div>
+      <div className="rg-section-heading"><div><p className="rg-section-eyebrow">03 / {t('KAKO FUNKCIONIŠE','HOW IT WORKS')}</p><h2>{t('Jednostavno od početka','Simple from the start')}<br/><span>{t('do dogovora.','to the final agreement.')}</span></h2></div><p className="rg-section-description">{t('Bilo da tražiš nekoga za projekat ili želiš nove klijente, ovde počinje saradnja.','Whether you need someone for a project or want to find new clients, collaboration starts here.')}</p></div>
       <div className="rg-steps">
         <article><span className="rg-step-number">01</span><span className="rg-step-icon"><Icon name="search" size={25}/></span><h3>{t('Pronađi ili objavi','Explore or post')}</h3><p>{t('Pregledaj specijalizacije ili objavi posao sa jasnim opisom.','Browse specialties or publish a job with a clear brief.')}</p></article>
         <article><span className="rg-step-number">02</span><span className="rg-step-icon"><Icon name="mail" size={25}/></span><h3>{t('Razgovaraj direktno','Connect directly')}</h3><p>{t('Postavi pitanja i dogovori detalje sa drugom stranom u porukama.','Ask questions and agree on details through on-site messages.')}</p></article>
@@ -154,6 +177,17 @@ export function Home() {
       </div>
     </div></section>
 
+
+    <section className="wrap rg-faq" id="faq" aria-labelledby="rg-faq-title">
+      <div className="rg-section-heading"><div><p className="rg-section-eyebrow">04 / {t('ČESTA PITANJA','FAQ')}</p><h2 id="rg-faq-title">{t('Imaš pitanje?','Got a question?')}<br/><span>{t('Evo odgovora.','Here are the answers.')}</span></h2></div></div>
+      <div className="rg-faq-list">
+        <details><summary>{t('Da li mi je potreban nalog da pregledam sajt?','Do I need an account to browse?')}<Icon name="down" size={20}/></summary><p>{t('Ne. Oglase, profile i portfolije možeš slobodno da pregledaš. Nalog je potreban za slanje poruka, objavu oglasa i prijave na poslove.','No. You can freely browse listings, profiles and portfolios. An account is needed to send messages, post listings and apply to jobs.')}</p></details>
+        <details><summary>{t('Kako da pronađem pravog stručnjaka?','How do I find the right specialist?')}<Icon name="down" size={20}/></summary><p>{t('Otvori „Pronađi stručnjaka“, izaberi oblast ili upiši pojam, pa uporedi portfolije i ocene. Kada izabereš, pošalji poruku direktno sa oglasa.','Open “Find talent”, pick a discipline or search a term, then compare portfolios and ratings. When you decide, message them straight from the listing.')}</p></details>
+        <details><summary>{t('Kako da objavim oglas za posao?','How do I post a job?')}<Icon name="down" size={20}/></summary><p>{t('Prijavi se, izaberi „Napravi oglas za posao“ i opiši šta ti treba. Stručnjaci ti se javljaju prijavom, a ti biraš s kim ćeš da radiš.','Log in, choose “Post a job” and describe what you need. Specialists apply, and you choose who to work with.')}</p></details>
+        <details><summary>{t('Kako funkcionišu ocene?','How do ratings work?')}<Icon name="down" size={20}/></summary><p>{t('Prijavljeni članovi mogu da ostave ocenu od 1 do 5 zvezdica sa komentarom na stranici oglasa ili profila. Bolje ocenjeni oglasi se više ističu.','Signed-in members can leave a 1–5 star rating with a comment on a listing or profile page. Higher-rated listings are ranked higher.')}</p></details>
+        <details><summary>{t('Kome prijavljujem problem ili zloupotrebu?','Where do I report a problem?')}<Icon name="down" size={20}/></summary><p>{t('Na stranici oglasa postoji opcija za prijavu. Moderatori pregledaju prijave i reaguju.','Listing pages include a report option. Moderators review every report and act on it.')}</p></details>
+      </div>
+    </section>
 
     <section className="wrap rg-final-cta"><div className="rg-final-orb" aria-hidden="true"/><p className="rg-section-eyebrow">REVLORD GROUP / {t('ZAPOČNI DANAS','GET STARTED')}</p><h2>{t('Sledeći veliki projekat','Your next big project')}<br/><span>{t('počinje ovde.','starts right here.')}</span></h2><p>{t('Postavi oglas za saradnju ili predstavi svoje veštine i portfolio.','Post a job or showcase your skills and portfolio.')}</p><div className="rg-final-actions"><Link className="primary" to="/new/project">{t('Napravi oglas za posao','Post a job')} <Icon name="arrow-up-right" size={17}/></Link><Link className="rg-outline-cta" to="/new/service">{t('Ponudi svoje veštine','Offer your skills')}</Link></div></section>
   </div>;
@@ -586,9 +620,11 @@ export function Missing() {
   const {
     t
   } = useSite();
-  return <section className="wrap page">
+  return <section className="wrap page rg-missing">
+    <p className="rg-missing-code" aria-hidden="true">404</p>
     <h1>{t('Stranica nije dostupna', 'Page unavailable')}</h1>
-    <Link to="/">{t('Početna', 'Home')}</Link>
+    <p>{t('Stranica koju tražiš ne postoji ili je uklonjena.', 'The page you are looking for does not exist or has been removed.')}</p>
+    <div className="rg-final-actions"><Link to="/" className="primary">{t('Početna', 'Home')}</Link><Link to="/services" className="rg-outline-cta">{t('Pronađi stručnjaka', 'Find talent')}</Link></div>
   </section>;
 }
 

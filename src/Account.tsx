@@ -19,7 +19,9 @@ export function Login() {
   return <section className="wrap page narrow market-login">
     <img className="login-art" src="/art/revlord-group-banner.jpg" alt="" />
     <h1>{reset ? t('Nova lozinka', 'New password') : t('Dobro došli.', 'Welcome.')}</h1>
+    {!reset && <p className="login-lead">{t('Prijavi se da šalješ poruke, objavljuješ oglase i prijavljuješ se na poslove.', 'Log in to send messages, post listings and apply to jobs.')}</p>}
     {!reset && <Task run={db.google}>{t('Nastavi sa Google nalogom', 'Continue with Google')}</Task>}
+    {!reset && db.emailEnabled && <div className="login-or" role="separator"><span>{t('ili imejlom', 'or with email')}</span></div>}
     {(db.emailEnabled || reset) && <>
       <div className="tabs">{!reset && modes.map(([m, l]) => <button key={m} aria-pressed={mode === m} onClick={() => {
           setMode(m);

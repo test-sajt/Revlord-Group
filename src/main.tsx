@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import * as db from './db';
-import { LogoHeader, Footer } from './shell';
+import { LogoHeader, Footer, MobileDock } from './shell';
 import { Browse, Detail, Home, Missing, pathOf, PublicProfile } from './Catalog';
 import { Callback, Login, Preferences, ProfileEdit, PortfolioEditor } from './Account';
 import { EditorialPanel, Partners, Rights } from './Editorial';
@@ -140,7 +140,27 @@ export function App({
   }, [user?.id, profileVersion]);
   useEffect(() => {
     setChat('');
-    if (url.hash === '#about') requestAnimationFrame(() => document.getElementById('about')?.scrollIntoView());else window.scrollTo(0, 0);
+    if (url.hash === '#about' || url.hash === '#faq') {
+      // Sekcija se pojavi tek kad se učitaju podaci, pa pokušavamo nekoliko puta.
+      let tries = 0;
+      const timers: number[] = [];
+      const id = url.hash.slice(1);
+      const settle = () => {
+        const el = document.getElementById(id);
+        // Podaci iznad sekcije mogu da se učitaju kasnije i pomere stranicu, pa ispravljamo položaj.
+        if (el && Math.abs(el.getBoundingClientRect().top - 80) > 60) el.scrollIntoView({behavior: 'auto'});
+      };
+      const tick = () => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({behavior: 'smooth'});
+          timers.push(window.setTimeout(settle, 900), window.setTimeout(settle, 2200));
+        } else if (tries++ < 30) timers.push(window.setTimeout(tick, 100));
+      };
+      timers.push(window.setTimeout(tick, 60));
+      return () => timers.forEach(window.clearTimeout);
+    }
+    window.scrollTo(0, 0);
   }, [url.pathname, url.hash]);
   useEffect(() => {
     const requested=url.searchParams.get('thread');
@@ -179,6 +199,7 @@ export function App({
         <code>VITE_SUPABASE_URL<br />VITE_SUPABASE_PUBLISHABLE_KEY</code>
       </section> : !ready ? <section className="wrap page"><Wait /></section> : <Page />}</main>
     <Footer />
+    <MobileDock />
     {chat && user && <Chat key={chat + user.id} id={chat} close={() => setChat('')} />}
   </Site.Provider>;
 }
@@ -191,4 +212,6 @@ import './live-chat.css';
 import './home-pin.css';
 
 import './editorial.css';
+
+import './finish.css';
 

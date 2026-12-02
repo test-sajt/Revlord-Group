@@ -84,16 +84,43 @@ export function LogoHeader() {
 }
 
 export function Footer() {
-  const {t} = useSite();
+  const {t, user, me} = useSite();
+  const year = new Date().getFullYear();
   return <footer className="rg-footer"><div className="wrap rg-footer-inner">
-    <div><Brand/><p>{t('Mesto gde ideje pronalaze prave ljude.','Where great ideas meet the right people.')}</p></div>
-    <nav aria-label={t('Navigacija u podnožju','Footer navigation')}>
-      <Link to="/">{t('Početna','Home')}</Link>
+    <div className="rg-foot-brand"><Brand/><p>{t('Mesto gde ideje pronalaze prave ljude.','Where great ideas meet the right people.')}</p></div>
+    <nav aria-label={t('Platforma','Platform')}>
+      <h4>{t('Platforma','Platform')}</h4>
       <Link to="/services">{t('Pronađi stručnjaka','Find talent')}</Link>
       <Link to="/projects">{t('Poslovi','Jobs')}</Link>
+      <Link to="/partners">{t('Naši partneri','Our partners')}</Link>
       <Link to="/#about">{t('Kako funkcioniše','How it works')}</Link>
     </nav>
-    <small>© {new Date().getFullYear()} RevLord Group</small>
-  </div></footer>;
+    <nav aria-label={t('Za članove','For members')}>
+      <h4>{t('Za članove','For members')}</h4>
+      <Link to="/new/project">{t('Napravi oglas za posao','Post a job')}</Link>
+      <Link to="/new/service">{t('Ponudi svoje veštine','Offer your skills')}</Link>
+      <Link to={user && me ? '/talent/' + me.id : '/login'}>{user ? t('Moj profil','My profile') : t('Prijavi se','Log in')}</Link>
+      <Link to="/#faq">{t('Česta pitanja','FAQ')}</Link>
+    </nav>
+  </div>
+  <div className="wrap rg-foot-bottom"><small>© {year} RevLord Group</small>
+    <button type="button" className="rg-to-top" onClick={() => window.scrollTo({top:0, behavior:'smooth'})}>{t('Na vrh','Back to top')} <Icon name="arrow-up-right" size={15}/></button></div></footer>;
 }
 
+// Donja navigacija za telefone: najvažnije stranice su uvek na dohvat palca.
+export function MobileDock() {
+  const {t, user, me, url} = useSite();
+  const path = url.pathname;
+  const items = [
+    {to:'/', icon:'home', label:t('Početna','Home'), on:path === '/'},
+    {to:'/services', icon:'search', label:t('Stručnjaci','Talent'), on:path.startsWith('/services') || path.startsWith('/talent')},
+    {to:'/projects', icon:'briefcase', label:t('Poslovi','Jobs'), on:path.startsWith('/projects')},
+    {to:'/partners', icon:'layers', label:t('Partneri','Partners'), on:path === '/partners'},
+    {to:user && me ? '/panel' : '/login', icon:'user', label:user ? t('Panel','Panel') : t('Prijava','Log in'), on:path === '/panel' || path === '/login'}
+  ];
+  return <nav className="rg-dock" aria-label={t('Brza navigacija','Quick navigation')}>
+    {items.map(item => <Link key={item.to + item.label} to={item.to} className={'rg-dock-link' + (item.on ? ' is-current':'')}>
+      <Icon name={item.icon} size={22}/><span>{item.label}</span>
+    </Link>)}
+  </nav>;
+}

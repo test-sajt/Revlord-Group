@@ -103,7 +103,7 @@ export function Wait({
     t,
     refresh
   } = useSite();
-  return <div className="notice" role="status">{error || t('Učitavanje…', 'Loading…')}{error && <button onClick={refresh}>{t('Pokušaj ponovo', 'Retry')}</button>}</div>;
+  return <div className={'notice' + (error ? ' is-error' : ' is-loading')} role="status">{!error && <span className="rg-spinner" aria-hidden="true" />}<span>{error || t('Učitavanje…', 'Loading…')}</span>{error && <button onClick={refresh}>{t('Pokušaj ponovo', 'Retry')}</button>}</div>;
 }
 export function Task({
   run,

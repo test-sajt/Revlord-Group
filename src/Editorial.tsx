@@ -3,6 +3,7 @@ import * as db from './db';
 import type {Listing, Profile, ReviewStat, Partner} from './types';
 import {field, Form, Link, Task, useData, useSite, Wait} from './ui';
 import {Admin} from './Messages';
+import {Icon} from './icons';
 
 export interface Rights {owner:boolean; pins:boolean; partners:boolean}
 type Featured = {l:Listing; p?:Profile; stat?:ReviewStat};
@@ -91,18 +92,30 @@ export function Partners({preview=false}:{preview?:boolean}) {
   const [editing,edit]=useState<string|null>(null);
   const title=t('Naši partneri','Our partners');
   if(preview && !q.data?.length) return null;
-  const rows=preview?q.data?.slice(0,3):q.data;
-  return <section className={'wrap ed-partners '+(preview?'':'page')}><div className="ed-heading">{preview?<h2>{title}</h2>:<h1>{title}</h1>}
-    {preview?<Link to="/partners">{t('Svi partneri','All partners')} →</Link>:canEdit && <button className="primary" onClick={()=>edit('new')}>{t('Dodaj partnera','Add partner')}</button>}</div>
+  const rows=preview?q.data?.slice(0,4):q.data;
+  const visibleCount=q.data?.filter(x=>x.visible).length ?? 0;
+  return <section className={'wrap ed-partners pt-section '+(preview?'pt-preview':'page pt-page')} aria-labelledby="pt-title">
+    <div className="pt-head">
+      <div className="pt-head-copy">
+        <p className="rg-section-eyebrow">REVLORD GROUP / {t('PARTNERI','PARTNERS')}</p>
+        {preview?<h2 id="pt-title">{title}</h2>:<h1 id="pt-title">{title}</h1>}
+        <p className="pt-lead">{t('Brendovi i timovi koji grade zajedno sa RevLord Group zajednicom.','Brands and teams building together with the RevLord Group community.')}</p>
+      </div>
+      <div className="pt-head-side">
+        {!preview && q.data && <span className="pt-count"><b>{visibleCount}</b>{t('aktivnih partnera','active partners')}</span>}
+        {preview?<Link to="/partners" className="rg-section-all">{t('Svi partneri','All partners')} <Icon name="arrow-up-right" size={18}/></Link>:canEdit && <button className="primary" onClick={()=>edit('new')}>{t('Dodaj partnera','Add partner')}</button>}
+      </div>
+    </div>
     {canEdit && editing==='new' && <PartnerForm done={()=>edit(null)}/>}
-    {!rows?<Wait error={q.error}/>:<div className="ed-brands">{rows.map(item=><article className="ed-brand" key={item.id}>
-      {item.logo?<img loading="lazy" className="ed-logo" src={db.partnerLogo(item.logo)} alt=""/>:<span className="ed-monogram">{item.name==='WP_Studio'?'WP_':item.name.slice(0,2)}</span>}
-      <h3>{item.name}</h3>{!item.visible && <small>{t('Sakriven','Hidden')}</small>}
-      {item.website && <a href={item.website} target="_blank" rel="noopener noreferrer">{t('Poseti sajt','Visit website')} ↗</a>}
-      {canEdit && <div className="ed-controls"><button onClick={()=>edit(item.id)}>{t('Uredi','Edit')}</button><Task run={async()=>{await db.update('brand_partners',item.id,{visible:!item.visible});refresh();}}>{item.visible?t('Sakrij','Hide'):t('Objavi','Publish')}</Task></div>}
+    {!rows?<Wait error={q.error}/>:<div className="ed-brands pt-grid">{rows.map(item=><article className={'ed-brand pt-card'+(item.visible?'':' is-hidden')} key={item.id}>
+      <div className="pt-plate">{item.logo?<img loading="lazy" className="ed-logo" src={db.partnerLogo(item.logo)} alt={item.name}/>:<span className="ed-monogram">{item.name==='WP_Studio'?'WP_':item.name.slice(0,2)}</span>}</div>
+      <div className="pt-meta"><h3>{item.name}</h3><span className="pt-chip"><Icon name="check" size={13}/>{t('Partner','Partner')}</span></div>
+      {!item.visible && <small className="pt-hidden">{t('Sakriven','Hidden')}</small>}
+      {item.website && <a className="pt-visit" href={item.website} target="_blank" rel="noopener noreferrer" aria-label={t('Poseti sajt partnera ','Visit partner website ')+item.name}>{t('Poseti sajt','Visit website')} <Icon name="arrow-up-right" size={16}/></a>}
+      {canEdit && <div className="ed-controls pt-controls"><button onClick={()=>edit(item.id)}>{t('Uredi','Edit')}</button><Task run={async()=>{await db.update('brand_partners',item.id,{visible:!item.visible});refresh();}}>{item.visible?t('Sakrij','Hide'):t('Objavi','Publish')}</Task></div>}
       {canEdit && editing===item.id && <PartnerForm item={item} done={()=>edit(null)}/>}
     </article>)}</div>}
-    {rows?.length===0 && <p>{t('Trenutno nema objavljenih partnera.','No partners have been published yet.')}</p>}
+    {rows?.length===0 && <div className="empty pt-empty"><Icon name="layers" size={28}/><p>{t('Trenutno nema objavljenih partnera.','No partners have been published yet.')}</p></div>}
   </section>;
 }
 type Member={id:string;name:string;pins:boolean;partners:boolean;moderator:boolean};
