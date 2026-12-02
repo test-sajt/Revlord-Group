@@ -98,25 +98,36 @@ export function Home() {
   const rootCount = (hierarchy.data || []).filter(c => !c.parent_id && c.active).length;
   const specializations = (hierarchy.data || []).filter(c => !!c.parent_id && c.active).length;
   return <div className="rg-home">
-    <section className="market-cover wrap" aria-labelledby="market-heading">
-      <div className="market-visual">
-        <img className="market-backdrop" src="/art/revlord-group-banner.jpg" width="720" height="405" alt="Revlord Group — Digital Services" />
-        </div><div className="market-search"><div className="market-headline"><h1 id="market-heading">{t('Tržište digitalnih usluga','Digital services marketplace')}</h1>
-        <p>{t('Pronađi saradnika za svoj projekat ili sledeći posao za svoje veštine.','Find a collaborator for your project or a job that fits your skills.')}</p></div>
+    <section className="rg-hero-zone" aria-labelledby="rg-hero-title">
+      <div className="rg-hero-grid" aria-hidden="true" />
+      <div className="wrap rg-hero-layout">
+        <div className="rg-hero-copy">
+          <div className="rg-kicker"><span className="rg-kicker-light" />REVLORD GROUP <span className="rg-kicker-rule" /> {t('PLATFORMA ZA DIGITALNE TALENTE','DIGITAL TALENT PLATFORM')}</div>
+          <h1 id="rg-hero-title">{t('Prave veštine.','The right skills.')}<br /><span className="rg-neon-heading">{t('Velike ideje.','Big ideas.')}</span></h1>
+          <p className="rg-hero-lead">{t('Pronađi developere, dizajnere i gaming kreatore. Ili pokaži svetu šta umeš — direktno, brzo i na jednom mestu.','Find developers, designers and gaming creators. Or show the world what you can do — directly, simply, in one place.')}</p>
+          <div className="rg-hero-actions">
+            <Link to="/services" className="primary rg-hero-main-cta">{t('Pronađi stručnjaka','Find a specialist')} <Icon name="arrow-up-right" size={18}/></Link>
+            <Link to="/projects" className="rg-outline-cta">{t('Pronađi posao','Find jobs')} <Icon name="chevron" size={16}/></Link>
+          </div>
+          <div className="rg-hero-search">
         <div className="ed-tabs" aria-label={t('Pretraži po vrsti','Search by type')}>
           <button aria-pressed={scope==='/services'} onClick={()=>setScope('/services')}><Icon name="user" size={16}/>{t('Stručnjaci','Talent')}</button>
           <button aria-pressed={scope==='/projects'} onClick={()=>setScope('/projects')}><Icon name="briefcase" size={16}/>{t('Poslovi','Jobs')}</button>
         </div>
-        <Search search={q=>go(scope+'?q='+encodeURIComponent(q))}/>
-        <div className="market-tags">{['Roblox','FiveM','React','Blender'].map(tag=><Link key={tag} to={scope+'?q='+encodeURIComponent(tag)}>{tag}</Link>)}</div>
+          <Search search={q => go(scope+'?q=' + encodeURIComponent(q))} /></div>
+          <div className="rg-hero-tags"><small>{t('Popularne oblasti','Explore skills')}</small>{['Roblox','FiveM','React','Blender'].map(tag => <Link key={tag} to={scope+'?q=' + encodeURIComponent(tag)}>{tag} <span>↗</span></Link>)}</div>
+        </div>
+        <div className="rg-hero-art-wrap">
+          <div className="rg-art-glow" aria-hidden="true"/>
+          <article className="rg-hero-art rgv-brand-showcase">
+            <img className="rg-hero-art-image" src="/art/revlord-group-banner.jpg" width="720" height="405" loading="eager" alt={t('RevLord Group — originalni logo i zeleni futuristički grad, Build Create Grow','RevLord Group — complete original branded banner, Build Create Grow')} />
+            <div className="rgv-brand-foot"><div><span className="rgv-brand-live"/> REVLORD GROUP <strong>/ DIGITAL SERVICES</strong></div><span>{t('Tvoj sledeći projekat počinje ovde.','Your next project starts here.')}</span></div>
+          </article>
+        </div>
       </div>
+      <div className="wrap rg-hero-underbar"><span><Icon name="check" size={16}/>{t('Direktna komunikacija','Direct messaging')}</span><span><Icon name="check" size={16}/>{t('Portfolio i specijalizacije','Portfolios & specialties')}</span><span><Icon name="check" size={16}/>{t('Oglasi za poslove i usluge','Jobs & services in one place')}</span></div>
     </section>
-    <nav className="wrap market-links" aria-label={t('Brzi pristup','Quick access')}>
-      <Link to="/services"><Icon name="search"/>{t('Pronađi stručnjaka','Find talent')}</Link>
-      <Link to="/projects"><Icon name="briefcase"/>{t('Pronađi posao','Find a job')}</Link>
-      <Link to="/new/project"><Icon name="folder"/>{t('Objavi posao','Post a job')}</Link>
-      <Link to="/partners"><Icon name="layers"/>{t('Naši partneri','Our partners')}</Link>
-    </nav>
+
     {!!pin.data?.length && <section className="wrap ed-featured"><h2>{t('Istaknuti oglasi','Featured listings')}</h2><div className="ed-feature-grid">{pin.data.map(({l,p,stat},i)=><div key={l.id} className={i?'ed-compact':''}><small className="ed-tag">{t('Istaknuto','Featured')}</small><Card l={l} p={p} stat={stat}/></div>)}</div></section>}
     <div className="wrap rg-home-listings"><section className="rg-listings-band">
       <div className="rg-section-heading"><div><p className="rg-section-eyebrow">03 / {t('PRILIKE ZA RAD','OPEN OPPORTUNITIES')}</p><h2>{t('Otvoreni poslovi','Jobs to explore')}</h2></div><Link className="rg-section-all" to="/projects">{t('Pogledaj sve','View all')} <Icon name="arrow-up-right" size={18}/></Link></div>
