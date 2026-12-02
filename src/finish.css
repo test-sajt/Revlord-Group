@@ -189,53 +189,51 @@ form.search input:focus-visible { outline: none; box-shadow: none; }
 .rg-final-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .rg-final-actions > a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 28px; border-radius: 15px; font-weight: 750; }
 
-/* ---------- Partneri ---------- */
-.pt-section { padding-block: clamp(26px, 4vw, 56px); }
-.pt-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(20px, 3vw, 34px); flex-wrap: wrap; }
+/* ---------- Partneri: kompaktna mreža, pun prikaz logotipa ---------- */
+.pt-section { padding-block: clamp(18px, 3vw, 38px); }
+.pt-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
 .pt-head-copy { min-width: 0; max-width: 680px; }
-.pt-head h1, .pt-head h2 { margin: 0; font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.04; letter-spacing: -.055em; text-wrap: balance; }
-.pt-preview .pt-head h2 { font-size: clamp(1.8rem, 3.2vw, 2.9rem); }
-.pt-head h1 { background: linear-gradient(100deg, #f4fff9 30%, #7dffc2); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 22px #39f1a433); }
-.pt-lead { margin: 14px 0 0; color: #a8c2b5; line-height: 1.65; max-width: 52ch; }
-.pt-head-side { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.pt-count { display: inline-flex; align-items: baseline; gap: 9px; padding: 10px 18px; border-radius: 999px; border: 1px solid #39f1a455; background: #39f1a414; color: #b9e9d0; font-size: .85rem; box-shadow: 0 0 26px #39f1a41f; }
-.pt-count b { font-size: 1.5rem; color: var(--rgf-mint); text-shadow: 0 0 18px #39f1a4aa; letter-spacing: -.03em; }
+.pt-head .rg-section-eyebrow { margin: 0 0 8px; text-shadow: none; }
+.pt-head h1, .pt-head h2 { margin: 0; font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.12; letter-spacing: -.045em; color: #f0fff7; }
+.pt-lead { margin: 8px 0 0; color: #a8c2b5; line-height: 1.5; font-size: .92rem; max-width: 58ch; }
+.pt-head-side { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pt-head-side .rg-section-all { gap: 8px; min-height: 44px; padding: 9px 13px; border: 1px solid #315b46; border-radius: 10px; background: #10251b; color: #a6f8cc; font-size: .84rem; text-shadow: none; }
+.pt-head-side .rg-section-all:hover { background: #1a3729; border-color: #69dba0; color: #eafff3; }
+.pt-count { display: inline-flex; align-items: center; gap: 7px; color: #b1cbbb; font-size: .82rem; }
+.pt-count b { font-size: 1.15rem; color: var(--rgf-mint-soft); }
 .pt-page { min-height: 52vh; }
-.pt-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 18px; }
-.pt-preview .pt-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pt-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 .pt-card {
-  position: relative; overflow: hidden; padding: 14px !important; gap: 14px !important; border-radius: 22px !important; align-content: start;
-  border: 1px solid var(--rgf-edge) !important; background: linear-gradient(160deg, #143826, #0e2118 75%) !important;
-  transition: transform .3s var(--rgf-ease), border-color .3s ease, box-shadow .3s ease;
+  position: relative; display: flex; flex-direction: column; min-width: 0; padding: 9px; gap: 9px; border-radius: 14px;
+  border: 1px solid #294b39; background: #10241a;
+  transition: border-color .2s ease, background .2s ease;
 }
-.pt-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease; background: radial-gradient(360px 160px at 50% -10%, #39f1a430, transparent 70%); }
-.pt-card:hover { transform: translateY(-5px); border-color: #4af3ac !important; box-shadow: 0 22px 54px #0009, 0 0 0 1px #39f1a44d, 0 0 40px #39f1a433; }
-.pt-card:hover::before { opacity: 1; }
-.pt-card.is-hidden { opacity: .62; border-style: dashed !important; }
+.pt-card:hover, .pt-card:focus-within { border-color: #59a97e; background: #142c20; }
+.pt-card.is-hidden { border-style: dashed; }
 .pt-plate {
-  display: grid; place-items: center; height: 118px; border-radius: 15px; overflow: hidden; position: relative;
-  background: radial-gradient(circle at 50% 120%, #39f1a424, transparent 70%), #0a1a12; border: 1px solid #1f4a35;
+  display: grid; place-items: center; position: relative; width: 100%; min-width: 0; height: 88px;
+  overflow: hidden; border-radius: 9px; background: #091710; border: 1px solid #233d2e;
 }
-.pt-plate::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, #ffffff10 50%, transparent 62%); transform: translateX(-120%); transition: transform .8s var(--rgf-ease); }
-.pt-card:hover .pt-plate::after { transform: translateX(120%); }
-.pt-plate .ed-logo { width: 100%; height: 100%; padding: 14px; background: transparent; object-fit: contain; }
-.pt-plate .ed-monogram { background: transparent; width: auto; height: auto; font-size: clamp(2.2rem, 4vw, 3rem); letter-spacing: -.04em; text-shadow: 0 0 28px #39f1a4aa, 0 0 60px #39f1a455; }
-.pt-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-inline: 4px; }
-.pt-meta h3 { font-size: 1.15rem; letter-spacing: -.03em; line-height: 1.2; }
-.pt-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font: 800 .62rem Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--rgf-mint-soft); background: #39f1a41a; border: 1px solid #39f1a44d; }
-.pt-hidden { padding-inline: 4px; color: #e5c97a; }
-.pt-visit {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; margin-top: 2px; border-radius: 13px;
-  border: 1px solid #3d7a5b; color: #d8fbe8; font-weight: 700; font-size: .92rem; background: #0b1b13;
-  transition: background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
-}
-.pt-visit::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
-.pt-card:hover .pt-visit, .pt-visit:hover { background: var(--rgf-mint); color: #062416; border-color: var(--rgf-mint); box-shadow: 0 0 26px #39f1a477; }
-.pt-controls { position: relative; z-index: 2; }
-.pt-card form, .pt-card .ed-controls { position: relative; z-index: 2; }
+/* Apsolutni okvir sprečava da prirodne dimenzije slike prošire grid red.
+   contain čuva ceo logo, uključujući široke i uspravne formate. */
+.pt-plate .ed-logo { position: absolute; inset: 0; display: block; box-sizing: border-box; width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; padding: 6px; object-fit: contain; object-position: center; background: transparent; border-radius: 0; }
+.pt-plate .ed-monogram { background: transparent; width: auto; height: auto; font-size: 1.8rem; letter-spacing: -.035em; }
+.pt-meta { display: grid; gap: 4px; min-width: 0; padding: 0 3px; }
+.pt-meta h3 { color: #effcf4; font-size: .98rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; overflow-wrap: anywhere; }
+.pt-chip { display: inline-flex; align-items: center; gap: 6px; color: #a2c5b1; font-size: .72rem; line-height: 1.3; }
+.pt-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #59d99b; flex: none; }
+.pt-hidden { padding-inline: 3px; color: #e5c97a; }
+.pt-visit { display: flex; align-items: center; justify-content: space-between; gap: 5px; min-height: 44px; margin-top: auto; padding: 7px 8px; border-radius: 8px; border: 1px solid #315441; color: #b4f8d2; font-weight: 650; font-size: .79rem; line-height: 1.2; text-decoration: none; background: #0c1c14; transition: background .2s ease, border-color .2s ease; }
+.pt-visit svg { flex: none; }
+.pt-visit:hover, .pt-visit:focus-visible { background: #204c34; border-color: #73dca5; color: #f3fff8; }
 .pt-empty { grid-column: 1 / -1; }
+.pt-manage .pt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pt-manage .pt-card.is-editing { grid-column: 1 / -1; }
+.pt-manage .pt-card form { min-width: 0; }
+.pt-manage .pt-controls { margin-top: 3px; }
+.pt-manage form .ed-logo { display: block; height: 100px; width: 100%; object-fit: contain; object-position: center; padding: 6px; }
 .panel-page .pt-section { padding: 0; }
-.panel-page .pt-head h1 { font-size: 2rem; }
+.panel-page .pt-head h1 { font-size: 1.75rem; }
 
 /* ---------- Stranice sa listom (Pretraga) ---------- */
 .rg-browse .rg-browse-head { position: relative; overflow: hidden; box-shadow: 0 0 0 1px #39f1a41a, 0 0 50px #39f1a41f; }
@@ -306,15 +304,15 @@ footer.rg-footer { background: linear-gradient(180deg, #07110c, #050b08) !import
 .rg-hero-art-wrap .rg-hero-art { animation: rgf-float 7s ease-in-out 1s infinite; }
 /* Elementi se nežno pojavljuju pri skrolovanju (samo gde pregledač to podržava). */
 @supports (animation-timeline: view()) {
-  .rg-home .rg-section-heading, .rg-home .rgv-listing-card, .rg-home .pt-card, .rg-home .rg-steps article,
-  .rg-home .rg-aud-card, .rg-home .rg-faq details, .rg-home .rg-final-cta, .rg-home .rgv-home-discover, .pt-page .pt-card {
+  .rg-home .rg-section-heading, .rg-home .rgv-listing-card, .rg-home .rg-steps article,
+  .rg-home .rg-aud-card, .rg-home .rg-faq details, .rg-home .rg-final-cta, .rg-home .rgv-home-discover {
     animation: rgf-rise linear forwards; animation-timeline: view(); animation-range: entry 0% entry 30%;
   }
 }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1000px) {
-  .pt-preview .pt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rg-audience { grid-template-columns: 1fr; }
   .rg-footer-inner { grid-template-columns: 1fr 1fr !important; }
   .rg-foot-brand { grid-column: 1 / -1; }
@@ -349,16 +347,18 @@ footer.rg-footer { background: linear-gradient(180deg, #07110c, #050b08) !import
   .rgv-card-actions { gap: 10px; }
   .rgv-card-actions > * { min-height: 48px; }
 
-  .pt-head { align-items: start; flex-direction: column; gap: 14px; }
-  .pt-preview .pt-head { flex-direction: row; align-items: end; }
-  .pt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
-  .pt-card { padding: 10px !important; gap: 10px !important; border-radius: 18px !important; }
-  .pt-plate { height: 88px; border-radius: 12px; }
-  .pt-plate .ed-monogram { font-size: 2rem; }
-  .pt-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .pt-meta h3 { font-size: 1rem; overflow-wrap: anywhere; }
-  .pt-visit { min-height: 44px; font-size: .84rem; gap: 6px; }
-  .pt-chip { font-size: .56rem; padding: 2px 8px; }
+  .pt-head { align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .pt-head-copy { flex-basis: 100%; }
+  .pt-head h1, .pt-head h2 { font-size: 1.65rem; }
+  .pt-lead { font-size: .84rem; }
+  .pt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pt-card { padding: 7px; gap: 7px; border-radius: 11px; }
+  .pt-plate { height: 72px; border-radius: 7px; }
+  .pt-meta { gap: 3px; padding-inline: 2px; }
+  .pt-meta h3 { font-size: .88rem; }
+  .pt-visit { font-size: .75rem; padding-inline: 6px; }
+  .pt-chip { font-size: .69rem; }
+  .pt-manage .pt-grid { grid-template-columns: 1fr; }
 
   .rg-aud-card { border-radius: 20px; }
   .rg-aud-actions > a { flex: 1 1 100%; }
@@ -394,7 +394,7 @@ footer.rg-footer { background: linear-gradient(180deg, #07110c, #050b08) !import
 }
 @media (max-width: 380px) {
   .rg-dock-link { font-size: .6rem; }
-  .pt-grid { gap: 10px; }
+  .pt-grid { gap: 7px; }
 }
 
 /* ---------- Pristupačnost: manje pokreta ---------- */
