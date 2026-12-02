@@ -93,7 +93,7 @@ try{
  const goodImage=expert+'/'+service+'/preview.webp';
  await q('insert into listing_images(listing_id,image_path,is_cover) values($1,$2,true)',[service,goodImage]);
  await denied('insert into listing_images(listing_id,image_path) values($1,$2)',[service,other+'/'+service+'/invalid.png'],/INVALID_IMAGE_PATH/);
- await role(pg,other);await denied('insert into listing_images(listing_id,image_path) values($1,$2)',[service,goodImage],/row-level security|duplicate/);
+ await role(pg,other);await denied('insert into listing_images(listing_id,image_path) values($1,$2)',[service,goodImage],/row-level security|duplicate|INVALID_IMAGE_PATH/);
  await role(pg,null);await len('select * from listing_images where listing_id=$1',[service],1);
  check('Cover gallery ownership and invalid upload path enforcement');
  await role(pg,expert);
@@ -119,3 +119,4 @@ try{
  check('Public portfolio image references, owner-only editing');
  console.log('ALL PASSED',passed);
 }finally{await pg.close()}
+

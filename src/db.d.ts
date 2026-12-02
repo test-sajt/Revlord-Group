@@ -34,3 +34,5 @@ export function enableNotifications(userId:string):Promise<'local'|'push'>;
 export function disableNotifications():Promise<void>;
 export function notificationsEnabled():Promise<boolean>;
 export function showInTabNotification(threadId:string):Promise<void>;
+
+export function partnerLogo(path:string):string;

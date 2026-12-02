@@ -54,7 +54,7 @@ check('Profiles, portfolio and admin UI integrated',()=>{
  assert.match(messages,/<CategoryAdmin\s*\/>/);
 });
 check('Redesign preserves original logo, offers desktop and mobile menu with requested order',()=>{
-  const order=["to:'/'", "to:'/new/project'", "to:'/new/service'", "to:'/services'"];
+  const order=["to:'/'", "to:'/services'", "to:'/projects'", "to:'/partners'", "to:'/new/project'", "to:'/new/service'"];
   let pos=-1;
   for (const item of order) {const i=shell.indexOf(item,pos+1);assert.ok(i>pos,item);pos=i;}
   assert.match(shell,/className="brand"/);
@@ -74,3 +74,4 @@ check('Per-user chat deletion is optional and never deletes other participants m
   assert.match(redesignSql,/auth\.uid\(\) in \(t\.owner_id, t\.peer_id\)/i);
 });
 console.log(`PASS: ${count} static upgrade checks. Live backend and browser tests still required.`);
+

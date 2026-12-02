@@ -50,7 +50,7 @@ export function Dashboard() {
       <Link to="/account/edit">{t('Uredi profil', 'Edit profile')}</Link>
       <Link to={'/talent/'+user!.id}>{t('Javni profil','Public profile')}</Link>
       <Link to="/account/portfolio">{t('Dodaj projekat u portfolio','Add portfolio project')}</Link>
-      {ctx.admin && <Link to="/admin">{t('Administracija', 'Administration')}</Link>}
+      {(ctx.admin || ctx.rights.owner || ctx.rights.pins || ctx.rights.partners) && <Link to="/admin">{t('Administracija', 'Administration')}</Link>}
       <Task className="text-link" run={async () => {
         await db.logout();
         ctx.go('/');

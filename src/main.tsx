@@ -3,7 +3,8 @@ import * as db from './db';
 import { LogoHeader, Footer } from './shell';
 import { Browse, Detail, Home, Missing, pathOf, PublicProfile } from './Catalog';
 import { Callback, Login, Preferences, ProfileEdit, PortfolioEditor } from './Account';
-import { Admin, Chat } from './Messages';
+import { EditorialPanel, Partners, Rights } from './Editorial';
+import { Chat } from './Messages';
 import { Dashboard } from './Dashboard';
 import { Editor } from './Editor';
 import { explain, Link, Site, useData, useSite, Wait } from './ui';
@@ -59,7 +60,8 @@ function Page() {
   if (p === '/preferences') return <Private><Preferences /></Private>;
   if (p === '/account/edit') return <Private><ProfileEdit /></Private>;
   if (p === '/account/portfolio') return <Private><PortfolioEditor /></Private>;
-  if (p === '/admin') return <Private>{ctx.admin ? <Admin /> : <Missing />}</Private>;
+  if (p === '/partners') return <Partners/>;
+  if (p === '/admin') return <Private>{(ctx.admin || ctx.rights.pins || ctx.rights.partners || ctx.rights.owner) ? <EditorialPanel /> : <Missing />}</Private>;
   return <Missing />;
 }
 export function App({
@@ -86,6 +88,25 @@ export function App({
     [version, rev] = useState(0),
     [chat, setChat] = useState(''),
     [error, setError] = useState('');
+  const [rights,setRights]=useState<Rights>({owner:false,pins:false,partners:false});
+  useEffect(()=>{
+    let live=true;
+    setRights({owner:false,pins:false,partners:false});
+    if (!user) return;
+    let generation=0;
+    async function sync() {
+      const request=++generation;
+      const [access,moderators]=await Promise.all([
+        db.rpc<Rights>('editorial_access',{}).catch(()=>({owner:false,pins:false,partners:false})),
+        db.rows('admins',{user_id:user!.id},'*','user_id').catch(()=>[])
+      ]);
+      if(live && request===generation) {setRights(access);setAdmin(moderators.length>0);}
+    }
+    void sync();
+    const timer=window.setInterval(()=>{if(!document.hidden) void sync();},30000);
+    window.addEventListener('focus',sync);
+    return ()=>{live=false;window.clearInterval(timer);window.removeEventListener('focus',sync);};
+  },[user?.id,profileVersion]);
   const refresh = () => rev(x => x + 1);
   useEffect(() => {
     document.documentElement.lang = lang === 'sr' ? 'sr-Latn' : 'en';
@@ -106,12 +127,9 @@ export function App({
     setAdmin(false);
     setChat('');
     setError('');
-    if (user) Promise.all([db.profile(user), db.rows('admins', {
-      user_id: user.id
-    }, '*', 'user_id')]).then(([p, a]) => {
+    if (user) db.profile(user).then(p => {
       if (live) {
         setMe(p);
-        setAdmin(a.length > 0);
       }
     }).catch(e => {
       if (live) setError(e.message);
@@ -140,7 +158,7 @@ export function App({
     url,
     user,
     me,
-    admin,
+    admin, rights,
     loading: !ready || !!user && me?.id !== user.id,
     refreshMe: () => reload(x => x + 1),
     version,
@@ -171,3 +189,5 @@ import './revlord-20261120.css';
 import './live-chat.css';
 
 import './home-pin.css';
+
+import './editorial.css';

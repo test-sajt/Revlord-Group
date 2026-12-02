@@ -10,6 +10,7 @@ type Context = {
   setLang: (v: Lang) => void;
   user: User | null;
   me: Profile | null;
+  rights: import('./Editorial').Rights;
   admin: boolean;
   loading: boolean;
   refreshMe: () => void;
@@ -42,6 +43,7 @@ export function Link({
 }
 export function explain(e: unknown, t: T) {
   const raw = e instanceof Error ? e.message : String(e);
+  if (/PINS_CHANGED/.test(raw)) return t('Drugi urednik je promenio listu. Osveži stranicu i ponovi izbor.','Another editor changed the list. Reload and choose again.');
   if (/PIN_NOT_PUBLISHED/.test(raw)) return t('Možeš zakačiti samo objavljen oglas.','Only published listings can be pinned.');
   if (/OWN_REVIEW_FORBIDDEN/.test(raw)) return t('Ne možeš oceniti svoj profil ili oglas.','You cannot rate your own profile or listing.');
   if (/REVIEW_SLOW_DOWN/.test(raw)) return t('Sačekaj 15 sekundi pre ponovnog uređivanja ocene.','Please wait 15 seconds before editing again.');

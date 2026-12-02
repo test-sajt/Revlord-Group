@@ -134,7 +134,9 @@ export type Report = {
   reason: string;
   resolved: boolean;
 };
+export type Partner = {id:string;name:string;logo:string;website:string;visible:boolean;position:number};
 export type Tables = {
+  brand_partners:Partner;
   profiles: Profile;
   reviews: Review;
   listing_review_stats: ReviewStat;

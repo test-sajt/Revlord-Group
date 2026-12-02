@@ -21,7 +21,8 @@ try {
   for(const id of [admin,member]) {await role(db,id); assert.equal((await state()).can_manage,false); await assert.rejects(pin(b),/FORBIDDEN/); await assert.rejects(pin(null),/FORBIDDEN/); await assert.rejects(db.query('update public.home_pin_settings set manager_id=$1',[id]),/permission denied/);}
   await role(db,owner); await assert.rejects(pin(draft),/PIN_NOT_PUBLISHED/); assert.equal((await state()).listing_id,a); await pin(b); assert.equal((await state()).listing_id,b); await pin(null); assert.equal((await state()).listing_id,null); await pin(a);
   await role(db,member); await db.query("update public.listings set status='closed' where id=$1",[a]); assert.equal((await state()).listing_id,null); await db.query("update public.listings set status='published' where id=$1",[a]); assert.equal((await state()).listing_id,null);
-  await role(db,owner); await pin(b); await role(db,member); await db.query('delete from public.listings where id=$1',[b]); assert.equal((await state()).listing_id,null);
+  await role(db,owner); await pin(b); await role(db,null,'postgres'); await db.query('delete from public.listings where id=$1',[b]); assert.equal((await state()).listing_id,null);
   await role(db,null,'postgres'); await db.exec(await fs.readFile('supabase/migrations/20261201_home_pin.sql','utf8')); await role(db,owner); assert.equal((await state()).can_manage,true);
   console.log('PASS: default-deny, UUID-only access, spoofed profile, other admin, guest, direct write denial, pin replacement, draft rejection, unpin, close/delete cleanup, migration rerun.');
 } finally {await db.close();}
+

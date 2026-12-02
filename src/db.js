@@ -252,3 +252,5 @@ export async function showInTabNotification(threadId) {
     tag:'rg-new-message-'+threadId, data:{url:'/?thread='+encodeURIComponent(threadId)}
   });
 }
+
+export function partnerLogo(path) {return path && client ? client.storage.from('partner-logos').getPublicUrl(path).data.publicUrl : '';}
