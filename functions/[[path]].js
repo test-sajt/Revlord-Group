@@ -1,6 +1,6 @@
 import {originOf,render,fallback,escapeHtml,listingMeta,xmlSitemap} from '../seo/shared.mjs';
-import pages from '../seo/pages.json' with {type:'json'};
-import topics from '../seo/topics.json' with {type:'json'};
+import pages from '../seo/pages.json';
+import topics from '../seo/topics.json';
 const staticPaths=[...Object.values(pages).map(p=>p.path),...topics.map(t=>'/oblasti/'+t.slug)];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const neutral={title:'Revlord Group | Digitalne usluge',description:'Platforma za digitalne usluge i freelance projekte.'};
