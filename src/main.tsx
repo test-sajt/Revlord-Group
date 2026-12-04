@@ -10,6 +10,7 @@ import { Editor } from './Editor';
 import { explain, Link, Site, useData, useSite, Wait } from './ui';
 import type { Lang, Profile, User } from './types';
 import './style.css';
+import {useRouteSeo,TopicPage,isTopic} from './Seo';
 // Korisnik dobija samo sopstveni panel. Stvarna kontrola pristupa je u SQL pravilima.
 function Private({
   children
@@ -61,6 +62,7 @@ function Page() {
   if (p === '/account/edit') return <Private><ProfileEdit /></Private>;
   if (p === '/account/portfolio') return <Private><PortfolioEditor /></Private>;
   if (p === '/partners') return <Partners/>;
+  if(parts.length===2 && parts[0]==='oblasti' && isTopic(parts[1])) return <TopicPage slug={parts[1]}/>;
   if (p === '/admin') return <Private>{(ctx.admin || ctx.rights.pins || ctx.rights.partners || ctx.rights.owner) ? <EditorialPanel /> : <section className="wrap page narrow"><h1>Admin panel</h1><p>{ctx.t('Pristup ovom nalogu odobrava vlasnik platforme.','The platform owner grants access to this account.')}</p><label>{ctx.t('ID prijavljenog naloga','Signed-in account ID')}<input readOnly value={ctx.user?.id || ''} onFocus={e=>e.target.select()}/></label><Link to="/">{ctx.t('Početna','Home')}</Link></section>}</Private>;
   return <Missing />;
 }
@@ -168,9 +170,7 @@ export function App({
     if(user)setChat(requested);
     else if(ready){sessionStorage.setItem('rg-return','/?thread='+encodeURIComponent(requested));navigate('/login');}
   },[url.search,user?.id,ready]);
-  useEffect(() => {
-    document.title = (document.querySelector('h1')?.textContent?.trim() || 'Revlord Group') + ' | Digital Services';
-  }, [url, lang, me]);
+  useRouteSeo(url,lang);
   const ctx = {
     lang,
     t,

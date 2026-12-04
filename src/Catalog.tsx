@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as db from './db';
+import {ListingSeo,TopicLinks,MissingSeo} from './Seo';
+import pages from '../seo/pages.json';
 import { categories, normalize, safeLink, videoEmbed } from './data';
 import type { CategoryNode, Listing, ListingImage, Profile, ReviewStat, Work } from './types';
 import { RatingSummary, Reviews } from './Reviews';
@@ -103,8 +105,8 @@ export function Home() {
       <div className="wrap rg-hero-layout">
         <div className="rg-hero-copy">
           <div className="rg-kicker"><span className="rg-kicker-light" />REVLORD GROUP <span className="rg-kicker-rule" /> {t('PLATFORMA ZA DIGITALNE TALENTE','DIGITAL TALENT PLATFORM')}</div>
-          <h1 id="rg-hero-title">{t('Prave veštine.','The right skills.')}<br /><span className="rg-neon-heading">{t('Velike ideje.','Big ideas.')}</span></h1>
-          <p className="rg-hero-lead">{t('Pronađi developere, dizajnere i gaming kreatore. Ili pokaži svetu šta umeš — direktno, brzo i na jednom mestu.','Find developers, designers and gaming creators. Or show the world what you can do — directly, simply, in one place.')}</p>
+          <h1 id="rg-hero-title">{t('Freelance poslovi','Freelance jobs')}<br /><span className="rg-neon-heading">{t('i digitalne usluge','and digital services')}</span></h1>
+          <p className="rg-hero-lead">{t(pages.home.description,pages.home.descriptionEn)}</p>
           <div className="rg-hero-actions">
             <Link to="/services" className="primary rg-hero-main-cta">{t('Pronađi stručnjaka','Find a specialist')} <Icon name="arrow-up-right" size={18}/></Link>
             <Link to="/projects" className="rg-outline-cta">{t('Pronađi posao','Find jobs')} <Icon name="chevron" size={16}/></Link>
@@ -120,7 +122,7 @@ export function Home() {
         <div className="rg-hero-art-wrap">
           <div className="rg-art-glow" aria-hidden="true"/>
           <article className="rg-hero-art rgv-brand-showcase">
-            <img className="rg-hero-art-image" src="/art/revlord-group-banner.jpg" width="720" height="405" loading="eager" alt={t('RevLord Group — originalni logo i zeleni futuristički grad, Build Create Grow','RevLord Group — complete original branded banner, Build Create Grow')} />
+            <img className="rg-hero-art-image" src="/art/revlord-group-banner.webp" width="1672" height="941" loading="eager" fetchPriority="high" decoding="async" alt={t('RevLord Group — originalni logo i zeleni futuristički grad, Build Create Grow','RevLord Group — complete original branded banner, Build Create Grow')} />
             <div className="rgv-brand-foot"><div><span className="rgv-brand-live"/> REVLORD GROUP <strong>/ DIGITAL SERVICES</strong></div><span>{t('Tvoj sledeći projekat počinje ovde.','Your next project starts here.')}</span></div>
           </article>
         </div>
@@ -145,6 +147,7 @@ export function Home() {
       <div className="rg-section-heading"><div><p className="rg-section-eyebrow">02 / {t('PRILIKE ZA RAD','OPEN OPPORTUNITIES')}</p><h2>{t('Otvoreni poslovi','Jobs to explore')}</h2></div><Link className="rg-section-all" to="/projects">{t('Pogledaj sve','View all')} <Icon name="arrow-up-right" size={18}/></Link></div>
       {!p.data?<Wait error={p.error}/>:p.data.list.filter(l=>!featuredIds.has(l.id)).length?<Cards data={p.data} items={rankedListings(p.data.list.filter(l=>!featuredIds.has(l.id)),p.data.stats).slice(0,3)}/>:pin.data?.some(x=>x.l.kind==='project')?<p className="empty">{t('Nema drugih otvorenih poslova.','No other open jobs.')}</p>:<Empty project/>}
     </section></div>
+    <TopicLinks/>
     <Partners preview/>
     <section className="wrap rg-audience" aria-label={t('Za klijente i stručnjake','For clients and specialists')}>
       <article className="rg-aud-card rg-aud-client">
@@ -283,10 +286,11 @@ export function Browse({kind}: {kind: 'service' | 'project'}) {
   };
   return <section className="wrap page browse-page rg-browse">
     <div className="rg-browse-head"><div><p className="rg-section-eyebrow">REVLORD / {kind === 'service' ? t('STRUČNJACI','TALENT') : t('PROJEKTI','PROJECTS')}</p>
-      <h1>{kind === 'service' ? t('Pronađi pravog stručnjaka','Find your next specialist') : t('Poslovi koji čekaju tebe','Find your next project')}</h1>
-      <p>{kind === 'service' ? t('Odaberi oblast, pronađi talenat i dogovori saradnju direktno.','Choose a discipline, find talent and get in touch directly.') : t('Pronađi projekte koji odgovaraju tvojim veštinama.','Find projects that match your skills.')}</p></div>
+      <h1>{kind === 'service' ? t(pages.services.heading,pages.services.headingEn) : t(pages.projects.heading,pages.projects.headingEn)}</h1>
+      <p>{kind === 'service' ? t(pages.services.description,pages.services.descriptionEn) : t(pages.projects.description,pages.projects.descriptionEn)}</p></div>
       <div className="rg-browse-mode"><Link to="/services" className={kind==='service'?'is-active':''}><Icon name="sparkles" size={17}/>{t('Usluge','Services')}</Link><Link to="/projects" className={kind==='project'?'is-active':''}><Icon name="briefcase" size={17}/>{t('Poslovi','Jobs')}</Link></div>
     </div>
+    <TopicLinks/>
     <div className="rgv-explore-bar"><div><p className="rg-section-eyebrow">01 / {t('OBLASTI I SPECIJALIZACIJE','DISCIPLINES & SPECIALTIES')}</p>
       <h2>{selected?categoryTitle(current,lang):t('Pronađi ono što tražiš','Find what you need')}</h2><p>{t('Sve kategorije su dostupne jednim klikom.','All categories, one tap away.')}</p></div>
       <button type="button" ref={categoryTriggerRef} className="rgv-open-categories" onClick={()=>setCategoryOpen(true)} aria-expanded={categoryOpen} aria-controls="rgv-category-panel"><Icon name="layers" size={20}/>{t('Istraži po oblastima','Explore disciplines')}<Icon name="chevron" size={19}/></button>
@@ -558,6 +562,7 @@ export function Detail({
   return <section className="wrap page">
     <Link className="crumb" to={kind === 'project' ? '/projects' : '/services'}>{kind === 'project' ? t('Otvoreni projekti', 'Open projects') : t('Sve usluge', 'All services')}</Link>
     <p className="eyebrow">{catName(l.category, t)} / {l.specialty}</p>
+    <ListingSeo listing={l}/>
     <h1>{l.title}</h1>
     {l.status==='published' && pin.data && <PinControl id={l.id} state={pin.data}/>}
     <div className="detail-grid">
@@ -565,7 +570,7 @@ export function Detail({
         {imgs.length > 0 && <ListingGallery images={imgs} title={l.title} />}
         <p className="lead preserve">{l.body}</p>
         <div className="suggestions">{l.tags.split(',').filter(Boolean).map((x, i) => <span key={i}>{x.trim()}</span>)}</div>
-        {safeLink(l.reference_url) && <p><a className="text-link" href={safeLink(l.reference_url)} rel="noreferrer" target="_blank">{t('Otvori referencu', 'Open reference')}</a></p>}
+        {safeLink(l.reference_url) && <p><a className="text-link" href={safeLink(l.reference_url)} rel="ugc nofollow noopener noreferrer" target="_blank">{t('Otvori referencu', 'Open reference')}</a></p>}
         {ws.length > 0 && <>
           <h2>Portfolio</h2>
           <Gallery works={ws} />
@@ -601,13 +606,13 @@ export function PublicProfile({ id }: {id:string}) {
     {p.bio && <p className="lead preserve">{p.bio}</p>}
     {p.about && <div className="profile-panel"><h2>{t('O meni','About me')}</h2><p className="preserve">{p.about}</p></div>}
     {!!p.skills?.length && <div className="profile-panel"><h2>{t('Veštine i specijalizacije','Skills and specialisations')}</h2><div className="skill-tags">{p.skills.map((s,i)=><span key={i}>{s}</span>)}</div></div>}
-    {!!links.length && <div className="profile-links">{links.map(([name,href])=><a key={name} href={safeLink(href)} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}</div>}
+    {!!links.length && <div className="profile-links">{links.map(([name,href])=><a key={name} href={safeLink(href)} target="_blank" rel="ugc nofollow noopener noreferrer">{name} ↗</a>)}</div>}
     <section className="band"><div className="section-title"><h2>Portfolio</h2>{user?.id===id && <Link className="text-link" to="/account/portfolio">{t('Upravljaj projektima','Manage projects')}</Link>}</div>
       {portfolios.length ? <div className="portfolio-grid">{portfolios.map(project=><article className="portfolio-card" key={project.id}>
         {project.image_paths[0] && <div className="portfolio-cover"><SignedImage path={project.image_paths[0]} alt={project.title}/></div>}
         <div className="portfolio-card-copy"><h3>{project.title}</h3><p className="preserve">{project.description}</p>
         {project.image_paths.length>1 && <div className="portfolio-thumbs">{project.image_paths.slice(1).map(path=><SignedImage key={path} path={path} alt={project.title}/>)}</div>}
-        {safeLink(project.project_url) && <a className="text-link" href={safeLink(project.project_url)} target="_blank" rel="noopener noreferrer">{t('Pogledaj projekat','View project')} ↗</a>}</div>
+        {safeLink(project.project_url) && <a className="text-link" href={safeLink(project.project_url)} target="_blank" rel="ugc nofollow noopener noreferrer">{t('Pogledaj projekat','View project')} ↗</a>}</div>
       </article>)}</div> : <p className="empty">{t('Portfolio još nema projekata.','No portfolio projects yet.')}</p>}
     </section>
     <Reviews profileId={id} ownerId={id}/>
@@ -620,7 +625,7 @@ export function Missing() {
   const {
     t
   } = useSite();
-  return <section className="wrap page rg-missing">
+  return <section className="wrap page rg-missing"><MissingSeo/>
     <p className="rg-missing-code" aria-hidden="true">404</p>
     <h1>{t('Stranica nije dostupna', 'Page unavailable')}</h1>
     <p>{t('Stranica koju tražiš ne postoji ili je uklonjena.', 'The page you are looking for does not exist or has been removed.')}</p>

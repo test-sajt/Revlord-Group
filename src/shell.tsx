@@ -7,7 +7,7 @@ import { Avatar, Link, useSite } from './ui';
 // The existing brand, routes and authentication are retained. Navigation is shared by desktop and mobile.
 function Brand() {
   return <Link className="brand" to="/">
-    <img src="/mark.svg" alt="" />
+    <img src="/mark.svg" alt="" width="48" height="48" decoding="async" />
     <span><b>REVLORD<span className="brand-group"> GROUP</span></b><small>DIGITAL SERVICES</small></span>
   </Link>;
 }

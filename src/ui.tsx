@@ -270,7 +270,7 @@ export function SignedImage({
       clearInterval(timer);
     };
   }, [path, bucket]);
-  return src ? <img src={src} alt={alt} loading="lazy" /> : <span className="art-placeholder" aria-label={alt} />;
+  return src ? <img src={src} alt={alt} loading="lazy" decoding="async" /> : <span className="art-placeholder" aria-label={alt} />;
 }
 export function needLogin(ctx: Context) {
   if (ctx.user) return false;
