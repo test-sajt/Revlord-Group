@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {originOf,render,escapeHtml,listingMeta,xmlSitemap} from '../seo/shared.mjs';
+const pages=JSON.parse(await readFile('seo/pages.json','utf8'));
+const topics=JSON.parse(await readFile('seo/topics.json','utf8'));
+const template=await readFile('index.html','utf8');
+assert.equal(originOf(), 'https://revlordservices.com');
+assert.equal(new Set(Object.values(pages).map(p=>p.title)).size,4);
+assert.equal(new Set(topics.map(t=>t.slug)).size,topics.length);
+const meta=listingMeta({kind:'service',id:'abc',title:'<script>evil</script>',body:'"hello"'},originOf());
+const html=render(template,meta,escapeHtml('<script>evil</script>'),originOf());
+assert(!html.includes('<script>evil</script>'));assert(html.includes('rel="canonical"'));assert(html.includes('&lt;script&gt;'));
+assert(xmlSitemap(originOf(),['/','/','/services']).match(/<loc>/g).length===2);
+assert(render(template,pages.home,'',originOf(),{noindex:true}).includes('noindex,follow'));
+console.log('SEO unit tests passed: route metadata, escaping, canonical, sitemap and noindex.');
+const {onRequest}=await import('../functions/[[path]].js');
+const mockEnv={VITE_SITE_URL:originOf(),VITE_SUPABASE_URL:'https://example.supabase.co',VITE_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_test',ASSETS:{fetch:async()=>new Response(template)}};
+const id='8e078e60-e18f-40cf-9c48-a1a7c38e5720';
+let rows=[];
+const oldFetch=globalThis.fetch;
+globalThis.fetch=async()=>Response.json(rows);
+const request=path=>onRequest({request:new Request(originOf()+path),env:mockEnv,next:async()=>new Response('static asset')});
+try{
+  let r=await request('/login');assert.equal(r.status,200);assert.equal(r.headers.get('X-Robots-Tag'),'noindex, follow');
+  r=await request('/services/'+id);assert.equal(r.status,404);
+  rows=[{id,kind:'service',status:'published',title:'Roblox developer',body:'Razvoj igre i skriptovanje.'}];
+  r=await request('/services/'+id);assert.equal(r.status,200);assert((await r.text()).includes('Roblox developer'));
+  r=await request('/sitemap.xml');assert((await r.text()).includes('/services/'+id));
+  rows=[{...rows[0],status:'closed'}];r=await request('/services/'+id);assert.equal(r.headers.get('X-Robots-Tag'),'noindex, follow');
+  r=await request('/stranica-ne-postoji');assert.equal(r.status,404);
+  r=await request('/services');assert.equal(await r.text(),'static asset');
+  r=await request('/seo-template.txt');assert.equal(r.status,404);
+}finally{globalThis.fetch=oldFetch;}
+console.log('Edge mock tests passed: public listings, private routes, closed listings, sitemap and 404.');
